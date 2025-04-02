@@ -1,0 +1,40 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: fnc_testset1_test.py
+      id: fnc_testset1_test-py
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: fnc_testset1_test.py
+        setup-command: sudo -H pip3 install numpy
+        command: python3 fnc_testset1_test.py
+        timeout: 2
+        max-score: 1
+    - name: fnc_testset2_test.py
+      id: fnc_testset2_test-py
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: fnc_testset2_test.py
+        setup-command: sudo -H pip3 install numpy
+        command: python3 fnc_testset2_test.py
+        timeout: 2
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        FNC_TESTSET1_TEST-PY_RESULTS: "${{steps.fnc_testset1_test-py.outputs.result}}"
+        FNC_TESTSET2_TEST-PY_RESULTS: "${{steps.fnc_testset2_test-py.outputs.result}}"
+      with:
+        runners: fnc_testset1_test-py,fnc_testset2_test-py
