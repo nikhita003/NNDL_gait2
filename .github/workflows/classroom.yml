@@ -18,7 +18,7 @@ jobs:
       uses: classroom-resources/autograding-command-grader@v1
       with:
         test-name: fnc_testset1_test.py
-        setup-command: sudo -H pip3 install numpy
+        setup-command: sudo -H pip3 install numpy scikit-learn
         command: python3 fnc_testset1_test.py
         timeout: 2
         max-score: 1
@@ -27,7 +27,7 @@ jobs:
       uses: classroom-resources/autograding-command-grader@v1
       with:
         test-name: fnc_testset2_test.py
-        setup-command: sudo -H pip3 install numpy
+        setup-command: sudo -H pip3 install numpy scikit-learn
         command: python3 fnc_testset2_test.py
         timeout: 2
         max-score: 1
